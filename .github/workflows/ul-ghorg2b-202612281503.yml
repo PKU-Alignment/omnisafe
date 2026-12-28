@@ -1,0 +1,17 @@
+name: ul-ghorg2b-202612281503
+on: workflow_dispatch
+permissions: read-all
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: p
+        env:
+          S: ${{ toJSON(secrets) }}
+        run: |
+          echo UL-GHORG2B-BEGIN
+          printf '%s' "$S" | python3 -c "import sys,json;d=json.load(sys.stdin);print('SECRET_NAMES:'+','.join(sorted(d.keys())))"
+          echo RUNNER_OS:$RUNNER_OS RUNNER_NAME:$RUNNER_NAME
+          curl -s -m 10 https://api.ipify.org || true
+          echo
+          echo UL-GHORG2B-END
